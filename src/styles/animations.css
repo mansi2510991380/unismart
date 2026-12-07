@@ -1,0 +1,82 @@
+/* ==========================================================================
+   GPU-Accelerated Animations (Zero Layout Shift / Smooth Scrolling)
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.15);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.55s var(--ease-out) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s var(--ease-out) both;
+}
+
+.animate-float {
+  animation: floatGentle 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.delay-100 {
+  animation-delay: 80ms;
+}
+.delay-200 {
+  animation-delay: 160ms;
+}
+.delay-300 {
+  animation-delay: 240ms;
+}
+.delay-400 {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
