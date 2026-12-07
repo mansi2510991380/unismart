@@ -26,7 +26,7 @@ export default function LoginPage() {
       showToast('Please fix the highlighted form errors.', 'error');
       return;
     }
-    login(form.email);
+    login(form.email, form.password);
     showToast('Welcome back to UniSmart!', 'success');
     navigate(redirectTo, { replace: true });
   };
